@@ -16,25 +16,35 @@ This is an original fan-inspired project, not an official Henry Stickmin game. I
 
 All 100 scenarios are accessible from the start. They currently share a reusable procedural room structure, with distinct location/objective combinations, equipment sets, and branching outcome text. This is a playable systems prototype, not 100 bespoke cinematic levels. Stick figures and props are placeholder geometry; bespoke art, animation, audio, puzzles, and unique mission mechanics remain future work.
 
+## Unity version
+
+- **Target editor: Unity 6.4.1f1 (6000.4.1f1)**
+- The project version file is set to Unity 6.4.1f1.
+- XR Interaction Toolkit 3.0.7, OpenXR 1.12.1, XR Plug-in Management 4.4.0, and Input System 1.7.0 are pinned in Packages/manifest.json to keep the existing prototype APIs stable. Unity may resolve package dependencies when the project first opens.
+
 ## Requirements
 
-- Unity 2022.3 LTS
+- Unity 6.4.1f1
 - Android Build Support (SDK/NDK tools + OpenJDK)
 - OpenXR Plugin, XR Interaction Toolkit, Input System
 - Meta Quest 2
 
 ## Quick start
 
-1. Clone this repository and open it in Unity Hub.
-2. Install dependencies from Package Manager if needed.
+1. Clone this repository and open it in Unity Hub using Unity 6.4.1f1.
+2. Let Unity resolve/import the packages. If Package Manager reports an error, open Window > Package Manager and check the Console for the specific package failure.
 3. Create a scene named MissionArchive.
 4. Add an XR Origin (Action-based), XR Interaction Manager, XR Ray Interactors, and XR Direct Interactors.
 5. Create an empty GameObject and attach StickmanVRBootstrap.
-6. Add the scene to Build Settings.
+6. Add the scene to Build Profiles / Build Settings.
 7. Enable OpenXR for Android and configure the Meta Quest Touch Controller Profile.
 8. Build to Android and test on the headset.
 
-See Assets/Scenes/SETUP_100_MISSIONS.md for setup details.
+See Assets/Scenes/SETUP_100_MISSIONS.md for scene setup details.
+
+## Compatibility note
+
+The project configuration now targets Unity 6.4.1f1. The code and package resolution still need to be compiled and tested in that editor; this repository update does not claim a verified Quest 2 APK build.
 
 ## License
 
