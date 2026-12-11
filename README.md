@@ -1,56 +1,41 @@
 # Stickman VR: Quest Edition
 
-An original, branching first-person VR adventure prototype for **Meta Quest 2**.
+An original branching stick-figure VR adventure prototype for Meta Quest 2.
 
-> This is an original fan-inspired project, not an official Henry Stickmin game. It does not include Henry Stickmin's copyrighted levels, dialogue, characters, music, or artwork. The mission framework is designed for original stick-figure characters and stories.
+This is an original fan-inspired project, not an official Henry Stickmin game. It does not reproduce Henry Stickmin's copyrighted characters, levels, dialogue, artwork, or music.
 
-## Project status
+## Current prototype
 
-This repository contains the Unity project foundation and gameplay systems. It is a **starter prototype**, not a finished game or a ready-to-install APK. Unity scenes, original art/audio, animation, and device testing still need to be created.
+- 100 selectable original mission scenarios generated from location/objective combinations.
+- Procedural 3D museum archive with 100 physical mission tiles.
+- Reusable mission rooms with three physical branching-choice stations.
+- Primitive interactive stickman NPCs with selectable dialogue.
+- Three grab-able mission props per mission using XR Grab Interactable.
+- Local mission-completion tracking.
+- Quest 2/OpenXR project foundation.
 
-## Target setup
+All 100 scenarios are accessible from the start. They currently share a reusable procedural room structure, with distinct location/objective combinations, equipment sets, and branching outcome text. This is a playable systems prototype, not 100 bespoke cinematic levels. Stick figures and props are placeholder geometry; bespoke art, animation, audio, puzzles, and unique mission mechanics remain future work.
 
-- Unity **2022.3 LTS** (recommended baseline)
+## Requirements
+
+- Unity 2022.3 LTS
 - Android Build Support (SDK/NDK tools + OpenJDK)
-- OpenXR Plugin
-- XR Interaction Toolkit
-- Input System
-- Meta Quest 2 (standalone Android build)
+- OpenXR Plugin, XR Interaction Toolkit, Input System
+- Meta Quest 2
 
-Install the packages through **Window → Package Manager**. Enable OpenXR for Android and configure the Meta Quest / Touch controller interaction profiles. Follow current Meta Quest Unity setup documentation for the headset's required Android settings.
+## Quick start
 
-## Open the project
+1. Clone this repository and open it in Unity Hub.
+2. Install dependencies from Package Manager if needed.
+3. Create a scene named MissionArchive.
+4. Add an XR Origin (Action-based), XR Interaction Manager, XR Ray Interactors, and XR Direct Interactors.
+5. Create an empty GameObject and attach StickmanVRBootstrap.
+6. Add the scene to Build Settings.
+7. Enable OpenXR for Android and configure the Meta Quest Touch Controller Profile.
+8. Build to Android and test on the headset.
 
-1. Clone this repository.
-2. In Unity Hub, choose **Add → Add project from disk** and select the repository folder.
-3. Open with Unity 2022.3 LTS.
-4. Install the packages listed in `Packages/manifest.json` if Unity does not install them automatically.
-5. Create a scene named `MainMenu` and add an empty GameObject with `MissionDirector`.
-6. Create a mission scene and add a `MissionDirector`; configure its mission ID and choice list in the Inspector.
-7. Add XR Origin (Action-based) from XR Interaction Toolkit and configure the Quest controller input actions.
-8. Set Android as the active build platform, configure OpenXR, then build and test on Quest 2.
-
-## Included systems
-
-- Mission/branch/ending data model
-- Mission director with choice selection and scene transitions
-- XR grab interaction example
-- XR locomotion setup notes
-- Quest build checklist
-
-## Controls
-
-Use the Quest Touch controllers. The XR Interaction Toolkit action-based rig supplies controller tracking, teleportation, and grab input when configured in the Unity Editor. The sample scripts do not create a complete XR rig automatically.
-
-## Roadmap
-
-- [ ] Original character models, rigging, and animations
-- [ ] Main menu and mission-select scenes
-- [ ] Three original playable mission prototypes
-- [ ] Voice acting, sound effects, and music with licensed/original assets
-- [ ] Comfort options (teleport, snap turn, vignette, seated mode)
-- [ ] Quest 2 profiling and APK validation
+See Assets/Scenes/SETUP_100_MISSIONS.md for setup details.
 
 ## License
 
-Code is MIT licensed. Third-party packages and any subsequently added assets retain their own licenses. See [LICENSE](LICENSE).
+Code is MIT licensed. Third-party packages and subsequently added assets retain their own licenses.
