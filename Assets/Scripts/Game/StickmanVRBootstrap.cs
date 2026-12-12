@@ -10,7 +10,11 @@ namespace StickmanVR.Game {
   [SerializeField] private bool buildOnStart=true;
   readonly List<GameObject> generated=new List<GameObject>();
   List<MissionData> missions; TextMesh statusText; int currentMission=-1; bool missionComplete;
-  void Start(){if(buildOnStart)BuildHub();}
+  void Start(){
+   if(FindFirstObjectByType<XRInteractionManager>()==null)
+    new GameObject("XR Interaction Manager").AddComponent<XRInteractionManager>();
+   if(buildOnStart)BuildHub();
+  }
   [ContextMenu("Build Museum Hub")] public void BuildHub(){
    ClearGenerated(); missions=MissionCatalog.CreateAll(); currentMission=-1; missionComplete=false;
    CreateBlock("Museum Floor",new Vector3(0,-.15f,0),new Vector3(20,.3f,20),new Color(.18f,.2f,.24f));
@@ -67,7 +71,7 @@ namespace StickmanVR.Game {
   void ShowDialogue(string message){if(statusText!=null)statusText.text=message;}
   GameObject CreateBlock(string label,Vector3 pos,Vector3 scale,Color color){GameObject o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=label;o.transform.position=pos;o.transform.localScale=scale;Renderer r=o.GetComponent<Renderer>();r.material=new Material(Shader.Find("Standard"));r.material.color=color;generated.Add(o);return o;}
   void Part(Transform parent,PrimitiveType type,Vector3 pos,Vector3 scale,Color color,Vector3 rotation=default){GameObject p=GameObject.CreatePrimitive(type);p.transform.SetParent(parent,false);p.transform.localPosition=pos;p.transform.localScale=scale;p.transform.localEulerAngles=rotation;p.GetComponent<Renderer>().material.color=color;}
-  void AddSelect(GameObject target,UnityEngine.Events.UnityAction action){SimpleInteractable interactable=target.AddComponent<SimpleInteractable>();interactable.selectEntered.AddListener(_=>action());}
+  void AddSelect(GameObject target,UnityEngine.Events.UnityAction action){XRSimpleInteractable interactable=target.AddComponent<XRSimpleInteractable>();interactable.selectEntered.AddListener(_=>action());}
   TextMesh CreateLabel(string text,Vector3 pos,float size,Color color){GameObject o=new GameObject("World Label");o.transform.position=pos;TextMesh t=o.AddComponent<TextMesh>();t.text=text;t.fontSize=48;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=color;generated.Add(o);return t;}
   void AddLabel(Transform parent,string text,Vector3 pos,float size,Color color){GameObject o=new GameObject("Label");o.transform.SetParent(parent,false);o.transform.localPosition=pos;TextMesh t=o.AddComponent<TextMesh>();t.text=text;t.fontSize=40;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=color;}
   Color ColorFor(int seed){return Color.HSVToRGB(Mathf.Repeat(seed*.137f,1f),.58f,.85f);}
